@@ -11,6 +11,9 @@ app.use(cors())
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
+app.get('/', (req, res) => {
+	res.send('Hello World!')
+})
 app.use('/contatos', contatosRoutes)
 app.use('/formulario-cast', formularioCastRoutes)
 app.use('/hortaly', produtosHortalyRoutes)
