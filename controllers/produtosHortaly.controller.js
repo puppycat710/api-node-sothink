@@ -1,16 +1,16 @@
 import { db } from '../db/client.js'
 // CREATE
 export async function createProduto(req, res) {
-	const { nome, categoria, imagem, preco, unidade, descricao, visible = 0 } = req.body
+	const { nome, categoria, imagem, preco, unidade, descricao} = req.body
 
 	try {
 		await db.execute({
 			sql: `
         INSERT INTO produtos_hortaly
-        (nome, categoria, imagem, preco, unidade, descricao, visible)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
+        (nome, categoria, imagem, preco, unidade, descricao)
+        VALUES (?, ?, ?, ?, ?, ?)
       `,
-			args: [nome, categoria, imagem, preco, unidade, descricao, visible]
+			args: [nome, categoria, imagem, preco, unidade, descricao]
 		})
 
 		res.json({ success: true })
