@@ -1,16 +1,16 @@
 import { db } from '../db/client.js'
 // CREATE
 export async function createProduto(req, res) {
-	const { nome, categoria, imagem, preco, unidade, descricao } = req.body
+	const { nome, categoria, imagem, preco, unidade, descricao, visible = 0 } = req.body
 
 	try {
 		await db.execute({
 			sql: `
         INSERT INTO produtos_hortaly
-        (nome, categoria, imagem, preco, unidade, descricao)
-        VALUES (?, ?, ?, ?, ?, ?)
+        (nome, categoria, imagem, preco, unidade, descricao, visible)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
       `,
-			args: [nome, categoria, imagem, preco, unidade, descricao]
+			args: [nome, categoria, imagem, preco, unidade, descricao, visible]
 		})
 
 		res.json({ success: true })
@@ -30,7 +30,7 @@ export async function getProdutos(req, res) {
 }
 export async function updateProduto(req, res) {
 	const { id } = req.params
-	const { nome, categoria, imagem, preco, unidade, descricao } = req.body
+	const { nome, categoria, imagem, preco, unidade, descricao, visible } = req.body
 	// Mapeia campos possíveis
 	const fields = {
 		nome,
@@ -38,7 +38,8 @@ export async function updateProduto(req, res) {
 		imagem,
 		preco,
 		unidade,
-		descricao
+		descricao,
+		visible
 	}
 	// Filtra apenas os campos válidos (não null / não undefined)
 	const entries = Object.entries(fields).filter(([_, value]) => value !== undefined && value !== null)
